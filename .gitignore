@@ -1,0 +1,58 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project outputs
+outputs/
+cache.db
+*.db
+
+# Samples (large video files)
+samples/*.mp4
+samples/*.avi
+samples/*.mov
+samples/*.mkv
+
+# Model weights (downloaded at runtime)
+*.pt
+*.onnx
+*.engine
+
+# Claude Code
+.claude/
+claude code conversation backups/
+
+# Ruff cache
+.ruff_cache/
+
+# Docker volumes
+docker/volumes/
+
+# Logs
+*.log

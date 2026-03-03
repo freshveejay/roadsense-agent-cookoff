@@ -1,0 +1,9 @@
+{
+	"timestamp":"2026-02-14T17:17:41",
+	"city":"Burbank",
+	"street":"",
+	"est_lat":"34.1636",
+	"est_lon":"-118.33",
+	"reason":"sentry_aware_object_detection",
+	"camera":"5"
+}

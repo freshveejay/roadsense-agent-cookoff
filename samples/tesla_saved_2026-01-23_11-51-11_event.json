@@ -1,0 +1,9 @@
+{
+	"timestamp":"2026-01-23T11:51:03",
+	"city":"Burbank",
+	"street":"W Alameda Ave",
+	"est_lat":"34.1527",
+	"est_lon":"-118.345",
+	"reason":"user_interaction_honk",
+	"camera":"0"
+}

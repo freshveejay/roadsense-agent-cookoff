@@ -1,0 +1,9 @@
+{
+	"timestamp":"2026-01-30T17:40:40",
+	"city":"Los Angeles",
+	"street":"N Cahuenga Blvd",
+	"est_lat":"34.0846",
+	"est_lon":"-118.329",
+	"reason":"sentry_aware_object_detection",
+	"camera":"0"
+}

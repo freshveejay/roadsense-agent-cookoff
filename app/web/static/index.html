@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadSense Agent</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <h1>RoadSense Agent</h1>
+        <p class="subtitle">AI-Powered Dashcam Safety Analysis</p>
+    </header>
+
+    <main id="app">
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading reports...</p>
+        </div>
+
+        <div id="no-report" class="no-report" style="display:none">
+            <h2>No Reports Available</h2>
+            <p>Run <code>roadsense analyze &lt;video&gt;</code> to generate a safety report.</p>
+        </div>
+
+        <!-- Batch Progress Dashboard -->
+        <div id="batch-dashboard" style="display:none">
+            <section class="batch-progress-section">
+                <h2>Batch Processing</h2>
+                <div class="batch-progress-card">
+                    <div class="batch-header">
+                        <div class="batch-status" id="batch-status-badge">Running</div>
+                        <div class="batch-eta" id="batch-eta"></div>
+                    </div>
+                    <div class="batch-bar-container">
+                        <div class="batch-bar" id="batch-bar"></div>
+                        <div class="batch-bar-label" id="batch-bar-label">0 / 0</div>
+                    </div>
+                    <div class="batch-stats" id="batch-stats"></div>
+                    <div class="batch-current" id="batch-current"></div>
+                </div>
+                <div class="batch-feed" id="batch-feed">
+                    <h3>Completed</h3>
+                    <div class="batch-feed-list" id="batch-feed-list"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Report Selector -->
+        <div id="report-selector" style="display:none">
+            <!-- Driver Profile -->
+            <section id="driver-profile-section" style="display:none">
+                <h2>Driver Profile</h2>
+                <div id="driver-profile" class="driver-profile-card"></div>
+            </section>
+
+            <!-- Risk Trend Chart -->
+            <section class="risk-chart-section">
+                <h2>Risk Trend</h2>
+                <div id="risk-chart" class="risk-chart"></div>
+            </section>
+
+            <section class="report-list">
+                <h2>Trip Reports</h2>
+                <div id="report-cards" class="report-cards"></div>
+            </section>
+        </div>
+
+        <!-- Report Detail View -->
+        <div id="report-view" style="display:none">
+            <div class="back-nav">
+                <button id="back-btn" class="back-btn">All Reports</button>
+            </div>
+
+            <!-- Coaching Scorecard Hero -->
+            <section class="risk-overview" id="risk-overview">
+                <div class="scorecard-left">
+                    <div class="risk-score" id="risk-score">
+                        <div class="score-circle" id="score-circle">
+                            <span class="score-value" id="score-value">--</span>
+                            <span class="score-label" id="score-label">Risk Score</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="scorecard-center">
+                    <div class="coaching-headline" id="coaching-headline"></div>
+                    <div class="trip-context" id="trip-context"></div>
+                    <div class="summary" id="summary"></div>
+                    <div id="evidence-interpretation" class="evidence-interpretation"></div>
+                    <div class="meta" id="meta"></div>
+                </div>
+                <div class="scorecard-right">
+                    <div class="mini-stats" id="mini-stats"></div>
+                </div>
+            </section>
+
+            <!-- Positive Observations -->
+            <section id="positives-section" style="display:none">
+                <h2>Good Driving</h2>
+                <div id="positives-list"></div>
+            </section>
+
+            <!-- Timeline -->
+            <section class="timeline-section" id="timeline-section" style="display:none">
+                <h2>Trip Timeline</h2>
+                <div class="timeline-container" id="timeline-container"></div>
+            </section>
+
+            <!-- Incidents -->
+            <section class="incidents">
+                <h2>Incidents <span class="count" id="incident-count"></span></h2>
+                <div id="incident-list"></div>
+            </section>
+
+            <!-- Keyframes -->
+            <section class="keyframes">
+                <h2>Evidence Keyframes</h2>
+                <div class="keyframe-grid" id="keyframe-grid"></div>
+            </section>
+
+            <!-- Counterfactuals -->
+            <section class="counterfactuals" id="counterfactuals-section" style="display:none">
+                <h2>What-If Analysis</h2>
+                <div id="counterfactual-list"></div>
+            </section>
+
+            <!-- Evidence Summary -->
+            <section class="evidence-summary">
+                <h2>Evidence Summary</h2>
+                <div id="evidence-stats"></div>
+            </section>
+
+            <!-- Export -->
+            <section class="export">
+                <button id="dl-json">Download JSON</button>
+                <button id="dl-markdown">Download Markdown</button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Keyframe Lightbox -->
+    <div id="lightbox" class="lightbox" style="display:none">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+            <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">&lsaquo;</button>
+            <img id="lightbox-img" class="lightbox-img" alt="Keyframe">
+            <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">&rsaquo;</button>
+            <div class="lightbox-info" id="lightbox-info"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by NVIDIA Cosmos Reason 2 on DGX Spark</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

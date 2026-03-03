@@ -1,0 +1,9 @@
+{
+	"timestamp":"2026-02-07T17:38:52",
+	"city":"Malibu",
+	"street":"Westward Beach Rd",
+	"est_lat":"34.0033",
+	"est_lon":"-118.809",
+	"reason":"sentry_aware_object_detection",
+	"camera":"6"
+}

@@ -1,0 +1,9 @@
+{
+	"timestamp":"2026-02-19T15:15:55",
+	"city":"Los Angeles",
+	"street":"Myra Ave",
+	"est_lat":"34.0907",
+	"est_lon":"-118.284",
+	"reason":"sentry_aware_object_detection",
+	"camera":"1"
+}

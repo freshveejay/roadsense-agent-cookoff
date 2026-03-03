@@ -1,0 +1,9 @@
+{
+	"timestamp":"2026-01-06T09:01:24",
+	"city":"Los Angeles",
+	"street":"Glendale Blvd",
+	"est_lat":"34.076",
+	"est_lon":"-118.261",
+	"reason":"user_interaction_honk",
+	"camera":"0"
+}
